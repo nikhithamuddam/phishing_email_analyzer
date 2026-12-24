@@ -1,0 +1,84 @@
+# Phishing Email Analyzer
+
+A small Python tool that reads a saved email, looks for signs of phishing, and gives a risk score with reasons.
+
+## Why I built it
+
+Employees report suspicious emails every day, and analysts must decide quickly which ones are dangerous. I built this tool to practice how a security team checks the sender, the wording, and the links without opening anything.
+
+## What it checks
+
+| Clue | Points |
+|---|---|
+| The name says Maple Bank, but the domain is not the bank's | 3 |
+| A link shows the bank's address but goes somewhere else | 3 |
+| DMARC did not pass | 2 |
+| Replies go to a different domain | 1 |
+| The message tries to rush the reader | 1 |
+
+| Score | Verdict |
+|---|---|
+| 5 or more | HIGH RISK |
+| 2 to 4 | SUSPICIOUS |
+| 0 to 1 | LOW RISK |
+
+The points were chosen for practice. A real team would tune them using many real emails.
+
+## Run it
+
+You need Python 3. No other packages are required.
+
+```
+python analyzer.py
+```
+
+The tool only reads the email as text. It never opens links.
+
+## Example output
+
+```
+HIGH RISK (score 10)
+- Says Maple Bank, but was sent from maplebank-login.example (+3)
+- Replies go somewhere else: quick-mail.example (+1)
+- DMARC did not pass (+2)
+- Tries to rush the reader (+1)
+- Link shows the bank, but goes to 192.0.2.10 (+3)
+```
+
+## Run the tests
+
+```
+python -m pip install pytest
+python -m pytest
+```
+
+The four tests cover a phishing email, a safe email, a real subdomain, and lookalike domains.
+
+## Project files
+
+| File | Purpose |
+|---|---|
+| `analyzer.py` | Finds clues and calculates the score |
+| `test_analyzer.py` | Automated tests |
+| `sample.eml` | Made-up phishing email |
+| `INCIDENT_REPORT.md` | Practice investigation |
+
+## MITRE ATT&CK
+
+- T1566.002: Phishing: Spearphishing Link
+
+## Known limits
+
+- It checks for one company only.
+- It does not check attachments, images, or QR codes.
+- It trusts the Authentication-Results line, which should only be trusted when the company's own mail server added it.
+- It can miss a phishing email sent from a real account that was stolen.
+- LOW RISK does not prove that an email is safe.
+
+## Next improvements
+
+- Check attachments by file type and hash
+- Analyze a whole folder of emails
+- Look up links in a threat intelligence service
+
+Maple Bank is fictional, and all email data is made up.

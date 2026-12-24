@@ -1,0 +1,49 @@
+# Practice Incident Report: INC-003
+
+This is a practice scenario. Maple Bank is a fictional company, and all data is made up.
+
+**Severity:** High, because the employee entered her password
+
+## Summary
+
+Maria received an email that pretended to be from Maple Bank IT. In this scenario, she clicked the link and entered her password before reporting it. The analyzer rated the email HIGH RISK with a score of 10.
+
+## Evidence
+
+| Clue | Detail |
+|---|---|
+| Sender | `maplebank-login[.]example`, not the bank's domain |
+| Reply address | `quick-mail[.]example` |
+| Email checks | SPF failed, DKIM missing, DMARC failed |
+| Wording | Tries to rush the reader |
+| Link | Shows the bank's address, but goes to `hxxp://192[.]0[.]2[.]10/login` |
+
+Addresses are written in a safe form so that nobody clicks them by accident.
+
+## MITRE ATT&CK
+
+- T1566.002: Phishing: Spearphishing Link
+- T1078: Valid Accounts, if the stolen password was used
+
+## Response plan
+
+1. Reset Maria's password and end all of her sessions.
+2. Check her MFA settings for devices she does not recognize.
+3. Review sign-ins and account activity since she clicked.
+4. Check her mailbox for new forwarding rules.
+5. Find everyone else who received the email and remove it from their mailboxes.
+6. Block the sender domain and the link address.
+7. Check whether anyone else clicked.
+
+## Prevention
+
+- Use phishing-resistant MFA, such as passkeys or security keys
+- Set the bank's DMARC policy to reject messages that pretend to use its real domain
+- Watch for newly registered lookalike domains
+- Make reporting easy, and thank people who report
+
+## Still unknown
+
+- Whether the attacker used the password
+- Whether other employees received the email or clicked the link
+- Who sent the email

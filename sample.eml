@@ -1,0 +1,10 @@
+From: "Maple Bank IT" <support@maplebank-login.example>
+Reply-To: helpdesk@quick-mail.example
+To: maria@maplebank.example
+Subject: URGENT: Your password expires today
+Authentication-Results: mx.maplebank.example; spf=fail; dkim=none; dmarc=fail
+Content-Type: text/html; charset="utf-8"
+
+<p>Dear user,</p>
+<p>Your password expires today. Sign in now or lose access.</p>
+<p><a href="http://192.0.2.10/login">https://maplebank.example/login</a></p>
